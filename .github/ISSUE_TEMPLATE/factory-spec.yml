@@ -1,0 +1,51 @@
+name: Factory spec
+description: Spec for the dark code factory (implemented and verified without steering).
+title: "[factory] "
+labels: ["factory"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for writing a spec for the dark code factory. Aim for a spec that can be
+        implemented and checked **without questions**: a fresh agent should be able to
+        build it from this text alone and verify it automatically, with no steering,
+        clarification, or human help in between.
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should the factory build? State the behavior plainly.
+    validations:
+      required: true
+  - type: textarea
+    id: non-goals
+    attributes:
+      label: Non-Goals
+      description: What is explicitly out of scope, so the factory does not build it?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance Criteria
+      description: One checkable statement per line. Cover inputs, outputs, error shapes, and request paths/params.
+      placeholder: |
+        Each line must be independently checkable, e.g.:
+        POST /widgets with a valid body returns 200 and a JSON body with :id and :name.
+        POST /widgets with an empty name returns 422 with an errors map keyed by "name".
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints
+      description: Limits the implementation must respect (e.g. stable public API, no new deps, no network in tests).
+    validations:
+      required: false
+  - type: textarea
+    id: holdout-hint
+    attributes:
+      label: Holdout Hint
+      description: Edge cases a hidden holdout should cover. Never paste holdout code.
+    validations:
+      required: false
